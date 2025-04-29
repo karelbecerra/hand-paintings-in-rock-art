@@ -1,0 +1,9 @@
+# conda create -n rock-art python=3.10.16
+# conda activate rock-art
+pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu118
+
+pip install torchsummary
+pip install "numpy<2.0"
+pip install scikit-learn
+pip install pyyaml
+pip install munch
