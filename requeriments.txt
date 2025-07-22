@@ -7,3 +7,4 @@ pip install "numpy<2.0"
 pip install scikit-learn
 pip install pyyaml
 pip install munch
+pip install matplotlib

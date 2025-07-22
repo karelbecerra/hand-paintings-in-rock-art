@@ -1,19 +1,22 @@
-import torch
 
+from torchsummary import  summary
 from src.utils import torch_setup
-from src.models.EfficientNet import EfficientNet
+from src.models.CustomModel import CustomModel
 from src.models.CustomHead import CustomHead
+from src.models.CustomTwoHeads import CustomTwoHeads
 
 def build_model(parameters):
     device = torch_setup.setup(parameters)
-    model = EfficientNet( parameters=parameters )
-    basemodel = model.basemodel()
-    basemodel.classifier = CustomHead( num_features(basemodel), parameters )
+    
+    # Create the base model or main model
+    model = CustomModel( parameters=parameters )
+    
+    # Create the head of the model
+    head = CustomTwoHeads( model.num_features(), parameters )
+    
+    # Set the head of the model
+    model.set_head(head)
 
-    model.to(device) # move the model to GPU
+    # move the model to GPU
+    model.to(device) 
     return model, device
-
-
-# Get final CNN size from features. Should match with new added classifier
-def num_features(model):
-    return model.features( torch.randn(1, 3, 400, 300) ).size(1)

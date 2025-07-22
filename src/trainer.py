@@ -12,7 +12,7 @@ def train_model(parameters, model, device, train_loader, valid_loader, train_dat
 
     optimizer = train.get_optimizer(model, parameters)
 
-    criterion = train.get_loss_function(parameters)
+    criterion_sex, criterion_age = train.get_loss_functions(parameters)
     categorical_accuracy = CategoricalAccuracy()
 
     batches = train_dataset_size//parameters.batch
@@ -29,19 +29,23 @@ def train_model(parameters, model, device, train_loader, valid_loader, train_dat
                new_lr, _ = lr_warmup_cosine_decay(epoch=epoch, parameters=parameters)
                adjust_learning_rate(optimizer, init_lr=new_lr)
 
-            x, target = data
+            x, sex_target, age_target = data
             x = x.to(device)
-            target = target.to(device)
+            sex_target = sex_target.to(device)
+            age_target = age_target.to(device)
 
             # inference      
-            output = model(x)
+            sex_output, age_output = model(x)
 
             # accuracy
-            accuracy = categorical_accuracy(output, target)
+            accuracy = categorical_accuracy(sex_output, sex_target)
             accuracy_list.append(accuracy.item())
 
-            # loss
-            loss = criterion(output, target)
+            # loss combine
+            loss_sex = criterion_sex(sex_output, sex_target)
+            loss_age = criterion_age(age_output, age_target)
+            loss = parameters.loss.sex.weight * loss_sex + parameters.loss.age.weight * loss_age
+
             loss_list.append(loss.item())
             loss.backward()
 
@@ -56,7 +60,7 @@ def train_model(parameters, model, device, train_loader, valid_loader, train_dat
         metrics_train['accuracy'].append( average(accuracy_list) )
 
         # validate (metrics)
-        metrics_valid = validate(device=device, model=model, metrics=metrics_valid, valid_loader=valid_loader, epochs=parameters.epochs)
+        metrics_valid = validate(device=device, model=model, metrics=metrics_valid, valid_loader=valid_loader, parameters=parameters)
 
         # save trace metrics
         trace.trace(parameters=parameters, epoch=epoch, metrics_train=metrics_train, metrics_valid=metrics_valid )

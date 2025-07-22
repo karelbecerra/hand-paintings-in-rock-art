@@ -1,4 +1,9 @@
-model_type: "efficientnet_b0"
+model:
+  source: 'timm'
+  name: "mobilevit_s.cvnets_in1k"
+  classes: 0
+  pretrained: True
+
 batch: 24
 epochs: 100
 initial_lr: 0.001   # 1e-3
@@ -38,7 +43,12 @@ optimizer:
   #weight_decay: 0.005
   #weight_decay: 0.001
 
-loss: 
-  type: 'CrossEntropyLoss'
+loss:
+  sex: 
+    type: 'CrossEntropyLoss'
+    weight: 1
+  age: 
+    type: 'MSELoss'
+    weight: 0.01
   #gamma: 2.0
   #reduction: 'mean'
