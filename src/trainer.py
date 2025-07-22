@@ -12,7 +12,7 @@ def train_model(parameters, model, device, train_loader, valid_loader, train_dat
 
     optimizer = train.get_optimizer(model, parameters)
 
-    criterion = train.get_loss_function(parameters)
+    criterion = train.get_loss_function(parameters.loss)
     categorical_accuracy = CategoricalAccuracy()
 
     batches = train_dataset_size//parameters.batch

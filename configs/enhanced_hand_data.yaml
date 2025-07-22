@@ -1,4 +1,9 @@
-model_type: "efficientnet_b0"
+model:
+  source: 'torchvision'
+  name: "efficientnet_b0"
+  classes: 0
+  pretrained: True
+
 batch: 24
 epochs: 100
 initial_lr: 0.001   # 1e-3
@@ -40,5 +45,6 @@ optimizer:
 
 loss: 
   type: 'CrossEntropyLoss'
+  weight: 1
   #gamma: 2.0
   #reduction: 'mean'

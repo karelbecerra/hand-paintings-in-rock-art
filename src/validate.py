@@ -4,10 +4,11 @@ import torch
 from src.utils.tools import average
 from src.utils.statusbar import print_status_bar
 from src.models.CategoricalAccuracy import CategoricalAccuracy
+from src.utils import train
 
-def validate(device, model, metrics, valid_loader, epochs):
+def validate(device, model, metrics, valid_loader, parameters):
     loss_list, accuracy_list = [], []
-    criterion = torch.nn.CrossEntropyLoss()
+    criterion = train.get_loss_function(parameters.loss)
     categorical_accuracy = CategoricalAccuracy()
     with torch.no_grad():
         model.eval()
@@ -26,7 +27,7 @@ def validate(device, model, metrics, valid_loader, epochs):
             accuracy = categorical_accuracy(output, target)
             accuracy_list.append(accuracy.item())
             tmp_average = [average(loss_list)]
-            print_status_bar(j+1, len(valid_loader), tmp_average, elapsed_time=time.time() - start_time, epoch=None, epochs=epochs)
+            print_status_bar(j+1, len(valid_loader), tmp_average, elapsed_time=time.time() - start_time, epoch=None, epochs=parameters.epochs)
 
         metrics['loss'].append( average(loss_list) )
         metrics['accuracy'].append( average(accuracy_list) )

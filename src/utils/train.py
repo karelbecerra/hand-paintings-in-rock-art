@@ -1,5 +1,10 @@
 import torch
+import torch.nn as nn
+
 from src.models.CategoricalFocalCrossentropy import CategoricalFocalCrossentropy
+
+def get_loss_functions(parameters):
+    return get_loss_function(parameters.loss.sex), get_loss_function(parameters.loss.age)
 
 def get_optimizer(model, parameters):
     result = None
@@ -12,12 +17,14 @@ def get_optimizer(model, parameters):
           result = torch.optim.Adam(model.parameters(), lr=parameters.initial_lr)
     return result
 
-def get_loss_function(parameters):
+def get_loss_function(loss):
     result = None
-    match parameters.loss.type:
+    match loss.type:
+        case 'MSELoss':
+          result = nn.MSELoss()
         case 'CategoricalFocalCrossentropy':
           print('***** CategoricalFocalCrossentropy **** ')
-          result = CategoricalFocalCrossentropy(alpha=parameters.loss.alpha, gamma=parameters.loss.gamma, reduction=parameters.loss.reduction)
+          result = CategoricalFocalCrossentropy(alpha=loss.alpha, gamma=loss.gamma, reduction=loss.reduction)
         case _: # Default model
           print('***** CrossEntropyLoss **** ')
           result = torch.nn.CrossEntropyLoss()

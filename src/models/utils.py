@@ -1,10 +1,14 @@
 import torch
 import torch.nn as nn
 import torchvision
+import timm as timm
 
-def get_base_model(type):
+def get_base_model(parameters):
     model = None
-    match type:
+    match parameters.model.name:
+        case 'mobilevit_s.cvnets_in1k':
+          print('***** mobilevit_s.cvnets_in1k **** ')
+          model = timm.create_model(parameters.model.name, pretrained=parameters.model.pretrained, num_classes=parameters.model.classes)
         case 'efficientnet_b0':
           print('***** Base model B0 **** ')
           model = torchvision.models.efficientnet_b0(weights=torchvision.models.EfficientNet_B0_Weights.DEFAULT)
