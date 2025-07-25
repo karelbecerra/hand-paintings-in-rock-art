@@ -2,6 +2,7 @@ import torch
 import torch.nn as nn
 
 from src.models.CategoricalFocalCrossentropy import CategoricalFocalCrossentropy
+from src.models.FocalLoss import FocalLoss
 
 def get_loss_functions(parameters):
     return get_loss_function(parameters.loss.sex), get_loss_function(parameters.loss.age)
@@ -20,6 +21,9 @@ def get_optimizer(model, parameters):
 def get_loss_function(loss):
     result = None
     match loss.type:
+        case 'FocalLoss':
+          print('***** FocalLoss **** ')
+          result = FocalLoss(alpha=loss.alpha, gamma=loss.gamma).cuda()
         case 'MSELoss':
           result = nn.MSELoss()
         case 'CategoricalFocalCrossentropy':

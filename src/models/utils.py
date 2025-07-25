@@ -2,6 +2,8 @@ import torch
 import torch.nn as nn
 import torchvision
 import timm as timm
+from src.models.CustomHeadEfficientNet import CustomHeadEfficientNet
+from src.models.CustomHeadMobilevit import CustomHeadMobilevit
 
 def get_base_model(parameters):
     model = None
@@ -36,6 +38,14 @@ def get_base_model(parameters):
         case _: # Default model
           model = torchvision.models.efficientnet_b0(weights=torchvision.models.EfficientNet_B0_Weights.DEFAULT)
     return model
+
+def get_head(model, parameters):
+    match parameters.model.name:
+        case 'mobilevit_s.cvnets_in1k':
+          head = CustomHeadMobilevit( model.num_features(), parameters )
+        case _: # Default model
+          head = CustomHeadEfficientNet( model.num_features(), parameters )
+    return head
 
 
 def get_activation(type):

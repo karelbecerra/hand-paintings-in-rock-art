@@ -56,7 +56,7 @@ def train_model(parameters, model, device, train_loader, valid_loader, train_dat
         metrics_train['accuracy'].append( average(accuracy_list) )
 
         # validate (metrics)
-        metrics_valid = validate(device=device, model=model, metrics=metrics_valid, valid_loader=valid_loader, epochs=parameters.epochs)
+        metrics_valid = validate(device=device, model=model, metrics=metrics_valid, valid_loader=valid_loader, parameters=parameters)
 
         # save trace metrics
         trace.trace(parameters=parameters, epoch=epoch, metrics_train=metrics_train, metrics_valid=metrics_valid )

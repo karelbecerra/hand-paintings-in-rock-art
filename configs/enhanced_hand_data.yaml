@@ -30,12 +30,9 @@ augmentation:
   height_shift_range: 0.1
 
 classifier:
-  #block1:
-  #  activation: 'relu'
-  #  output: 128        # hiper parameter
-  block2:
-    activation: 'none'
-    output: 2          # two clasess Female or Male
+  dropout: 0.2
+  activation: 'none'
+  out_features: 2          # two clasess Female or Male
 
 optimizer: 
   type: 'adam'

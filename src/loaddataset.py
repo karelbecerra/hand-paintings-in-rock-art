@@ -34,3 +34,22 @@ def no_transformation(data, parameters):
         v2.ToDtype(torch.float32, scale=True),
     ])
     return transformer(data)
+
+def create_epoch_transform(epoch):
+    """Make augmentations more aggressive over time"""
+    strength = min(0.1 + epoch / 15, 2)
+    margin = 0.05*strength   # best result: 0.05
+    train_transform = v2.Compose([
+        v2.ToPILImage(),  # Convert numpy array to PIL
+        v2.RandomAffine(
+            degrees=10*strength,
+            translate=(margin, margin),  # (horizontal, vertical)
+            scale=(1-margin, 1+margin),
+            fill=0,
+            interpolation=v2.InterpolationMode.NEAREST  #BILINEAR
+        ),
+        v2.ToTensor(),
+        v2.ConvertImageDtype(torch.float32),
+    ])
+    return train_transform
+
