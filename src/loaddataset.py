@@ -7,15 +7,17 @@ from torch.utils.data import DataLoader
 
 def load_datasets(parameters):
     # Load Data
-    train_set = BoneAgeDataLoader(data_file=parameters.dataset.train_file, parameters=parameters, transform=transform_train)
-    valid_set = BoneAgeDataLoader(data_file=parameters.dataset.validation_file, parameters=parameters, transform=no_transformation)
+    filter = parameters.dataset.filter
+    train_set = BoneAgeDataLoader(data_file=parameters.dataset.train_file, parameters=parameters, transform=transform_train, filtered=filter.train, filter=filter)
+    valid_set = BoneAgeDataLoader(data_file=parameters.dataset.validation_file, parameters=parameters, transform=no_transformation, filtered=filter.validation, filter=filter)
 
     train_loader = DataLoader(dataset=train_set, drop_last=True, num_workers=1, pin_memory=True, shuffle=True, batch_size=parameters.batch )  
     valid_loader = DataLoader(dataset=valid_set, drop_last=True, num_workers=1, pin_memory=True, shuffle=True, batch_size=parameters.batch)
     return train_loader, valid_loader, len(train_set)
 
-def load_dataset_for_inference(data_file, batch_size):
-    set = BoneAgeDataLoader(data_file=data_file, transform=no_transformation)
+def load_dataset_for_inference(data_file, batch_size, parameters):
+    filter = parameters.dataset.filter
+    set = BoneAgeDataLoader(data_file=data_file, parameters=parameters, transform=no_transformation, filtered=filter.test, filter=filter)
     loader = DataLoader(dataset=set, drop_last=False, num_workers=1, pin_memory=True, shuffle=False, batch_size=batch_size )  
     return loader
 

@@ -1,19 +1,57 @@
-import numpy as nn
+import numpy as np
 import torch
 from sklearn.utils import compute_class_weight
 from torch.utils.data import Dataset
 
 from src.dataloader.reader import read_dataset, one_hot_shot, gray_image_to_3channel_numpy_array
 
+def filter_bysegment(data, metadata, filter):
+    # Extract age and sex
+    ages = metadata[:, 1].astype(int)  # assuming column 1 = age in months
+
+    segment_data = []
+    segment_metadata = []
+
+    # First, find the smallest segment size
+    segment_sizes = []
+    for segment in filter.segments.values():
+        age_mask = (ages >= segment.min) & (ages <= segment.max)
+        segment_sizes.append(np.sum(age_mask))
+    min_size = min(segment_sizes)
+    min_size = min(min_size,filter.samples)
+
+    # Then, for each segment, randomly sample min_size examples
+    for segment in filter.segments.values():
+        age_mask = (ages >= segment.min) & (ages <= segment.max)
+        indices = np.where(age_mask)[0]
+        rng = np.random.default_rng(filter.seed)
+        #print("Indices: ", indices)
+        sampled_indices = rng.choice(indices, size=min_size, replace=False)
+    
+        segment_data.append(data[sampled_indices])
+        segment_metadata.append(metadata[sampled_indices, 2])  # sex column
+
+    # Concatenate the balanced segment arrays
+    data = np.concatenate(segment_data, axis=0)
+    metadata = np.concatenate(segment_metadata, axis=0)
+    return data, metadata
+
+
 class BoneAgeDataLoader(Dataset):
-    def __init__(self, data_file, parameters=None, transform=None):
+    def __init__(self, data_file, parameters=None, transform=None, filtered=False, filter=None):
         self.parameters = parameters
         self.transform = transform
 
         data, metadata = read_dataset(data_file=data_file)
 
+        if(filtered):
+            data, metadata = filter_bysegment(data, metadata, filter)
+        else:
+            # get sex column (column 2 of the metadata array)
+            metadata = metadata[:, 2]
+
         # get sex column (column 2 of the metadata array)
-        metadata = metadata[:, 2]   
+        #metadata = metadata[:, 2]   
 
         # num_classes (2) : male and female
         num_classes = 2
@@ -23,12 +61,12 @@ class BoneAgeDataLoader(Dataset):
             if getattr(parameters.loss, 'alpha', None):
                 self.alpha = parameters.loss.alpha
             else:
-                class_weights = compute_class_weight('balanced', classes=nn.unique(metadata), y=metadata)
-                self.alpha = class_weights / nn.sum(class_weights)
+                class_weights = compute_class_weight('balanced', classes=np.unique(metadata), y=metadata)
+                self.alpha = class_weights / np.sum(class_weights)
                 parameters.loss.alpha = self.alpha
 
         #metadata = nn.array(metadata, dtype=nn.int16)
-        t_to_tensor = torch.tensor(metadata.astype(nn.float16)) #to_tensor(metadata)
+        t_to_tensor = torch.tensor(metadata.astype(np.float16)) #to_tensor(metadata)
 
         self.metadata = one_hot_shot(t_to_tensor, num_classes=num_classes)
 

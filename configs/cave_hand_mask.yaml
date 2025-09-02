@@ -1,0 +1,47 @@
+model:
+  source: 'torchvision'
+  name: "efficientnet_b0"
+  classes: 0
+  pretrained: True
+
+batch: 24
+epochs: 100
+initial_lr: 0.001   # 1e-3
+torch:
+  matmul: 'highest' # Sets the internal precision of float32 matrix multiplications (highest, high or medium)
+
+dataset:
+  base_dir: '.'
+  checkpoint_dir:   'output/models'
+  train_file:       './datasets/cave/tra_cave_400x300.npz'
+  validation_file:  './datasets/cave/val_cave_400x300.npz'
+  test_file:        './datasets/cave/tst_cave_400x300.npz'  
+
+#warmup:
+#  warmup: 10
+#  hold: 5
+#  start_lr: 0.001   # 1e-3
+#  target_lr: 0.001  # 1e-3
+#  alpha: 0.001      # 1e-3
+
+augmentation:
+  rotation_range: 10
+  width_shift_range: 0.1
+  height_shift_range: 0.1
+
+classifier:
+  dropout: 0.2
+  activation: 'none'
+  out_features: 2          # two clasess Female or Male
+
+optimizer: 
+  type: 'adam'
+  #weight_decay: 0.01
+  #weight_decay: 0.005
+  #weight_decay: 0.001
+
+loss: 
+  type: 'CrossEntropyLoss'
+  weight: 1
+  #gamma: 2.0
+  #reduction: 'mean'
