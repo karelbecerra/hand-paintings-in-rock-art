@@ -18,9 +18,9 @@ dataset:
   filter:
     seed: 1
     samples: 20000 # max number of samples to use (set to 20000 to use all samples)
-    train     : true
-    validation: false
-    test      : false
+    train     : true  # true means filter is active (apply segments)
+    validation: true  # true means filter is active (apply segments)
+    test      : false # true means filter is active (apply segments)
     segments:
       noinfants:
         min: 73
