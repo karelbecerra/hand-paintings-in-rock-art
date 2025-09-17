@@ -1,6 +1,6 @@
 model:
-  source: 'torchvision'
-  name: "efficientnet_b0"
+  source: 'timm'
+  name: "mobilevitv2_150.cvnets_in22k_ft_in1k"
   pretrained: True
 
 batch: 24
@@ -20,11 +20,11 @@ dataset:
     samples: 20000 # max number of samples to use (set to 20000 to use all samples)
     train     : false # false means no filter (include all)
     validation: false # false means no filter (include all)
-    test      : true  # true means filter is active (apply segments)
-    segments:
-      noinfants:
-        min: 0
-        max: 72
+    test      : false # false means no filter (include all)
+    #segments:
+    #  noinfants:
+    #    min: 0
+    #    max: 228
 
 #warmup:
 #  warmup: 10
@@ -50,7 +50,7 @@ optimizer:
   #weight_decay: 0.001
 
 loss: 
-  type: 'CrossEntropyLoss'
+  type: 'CrossEntropyLoss'  # 'FocalLoss' 'CrossEntropyLoss', 'MSELoss', 'CategoricalFocalCrossentropy'
+  #alpha: 0.25
+  #gamma: 2
   weight: 1
-  #gamma: 2.0
-  #reduction: 'mean'

@@ -1,7 +1,6 @@
 model:
   source: 'torchvision'
   name: "efficientnet_b0"
-  classes: 0
   pretrained: True
 
 batch: 24
@@ -13,9 +12,19 @@ torch:
 dataset:
   base_dir: '.'
   checkpoint_dir:   'output/models'
-  train_file:       './datasets/enhanced_hand_data/tra_masked_he_400x300.npz'
-  validation_file:  './datasets/enhanced_hand_data/val_masked_he_400x300.npz'
-  test_file:        './datasets/enhanced_hand_data/tst_masked_he_400x300.npz'  
+  train_file:       './datasets/hand_mask/tra_masks_400x300.npz'
+  validation_file:  './datasets/hand_mask/val_masks_400x300.npz'
+  test_file:        './datasets/hand_mask/tst_masks_400x300.npz'  
+  filter:
+    seed: 1
+    samples: 20000 # max number of samples to use (set to 20000 to use all samples)
+    train     : false # false means no filter (include all)
+    validation: false # false means no filter (include all)
+    test      : false # false means no filter (include all)
+    #segments:
+    #  noinfants:
+    #    min: 0
+    #    max: 228
 
 #warmup:
 #  warmup: 10

@@ -1,7 +1,6 @@
 model:
-  source: 'torchvision'
-  name: "efficientnet_b0"
-  classes: 0
+  source: 'timm'
+  name: "mobilevitv2_200.cvnets_in1k"
   pretrained: True
 
 batch: 24
@@ -16,6 +15,16 @@ dataset:
   train_file:       './datasets/hand_mask/tra_masks_400x300.npz'
   validation_file:  './datasets/hand_mask/val_masks_400x300.npz'
   test_file:        './datasets/hand_mask/tst_masks_400x300.npz'  
+  filter:
+    seed: 1
+    samples: 20000 # max number of samples to use (set to 20000 to use all samples)
+    train     : false # false means no filter (include all)
+    validation: false # false means no filter (include all)
+    test      : false # false means no filter (include all)
+    #segments:
+    #  noinfants:
+    #    min: 0
+    #    max: 228
 
 #warmup:
 #  warmup: 10
@@ -41,8 +50,7 @@ optimizer:
   #weight_decay: 0.001
 
 loss: 
-  type: 'FocalLoss'
-  #weight: 1
-  alpha: 0.25
-  gamma: 2.0
-  #reduction: 'mean'
+  type: 'CrossEntropyLoss'  # 'FocalLoss' 'CrossEntropyLoss', 'MSELoss', 'CategoricalFocalCrossentropy'
+  #alpha: 0.25
+  #gamma: 2
+  weight: 1
