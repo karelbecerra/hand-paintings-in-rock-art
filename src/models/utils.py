@@ -8,9 +8,9 @@ from src.models.CustomHeadMobilevit import CustomHeadMobilevit
 def get_base_model(parameters):
     model = None
     match parameters.model.name:
-        case 'mobilevit_s.cvnets_in1k':
-          print('***** mobilevit_s.cvnets_in1k **** ')
-          model = timm.create_model(parameters.model.name, pretrained=parameters.model.pretrained, num_classes=parameters.model.classes)
+        case parameters.model.name if parameters.model.name.startswith('mobilevit'):
+          print('***** ' + parameters.model.name + ' **** ')
+          model = timm.create_model(parameters.model.name, pretrained=parameters.model.pretrained, num_classes=parameters.classifier.out_features)
         case 'efficientnet_b0':
           print('***** Base model B0 **** ')
           model = torchvision.models.efficientnet_b0(weights=torchvision.models.EfficientNet_B0_Weights.DEFAULT)
@@ -36,15 +36,18 @@ def get_base_model(parameters):
           print('***** Base model B7 **** ')
           model = torchvision.models.efficientnet_b7(weights=torchvision.models.EfficientNet_B7_Weights.DEFAULT)
         case _: # Default model
-          model = torchvision.models.efficientnet_b0(weights=torchvision.models.EfficientNet_B0_Weights.DEFAULT)
+          print('***** NO MODEL SELECTED **** ')
     return model
 
 def get_head(model, parameters):
+    print('parameters.model.name', parameters.model.name, parameters.model.name.startswith('mobilevit'))
     match parameters.model.name:
-        case 'mobilevit_s.cvnets_in1k':
+        case parameters.model.name if parameters.model.name.startswith('mobilevit'):
           head = CustomHeadMobilevit( model.num_features(), parameters )
-        case _: # Default model
+        case parameters.model.name if parameters.model.name.startswith('efficientnet_'): # Default model
           head = CustomHeadEfficientNet( model.num_features(), parameters )
+        case _: # Default model
+          print('***** NO MODEL SELECTED **** ')
     return head
 
 

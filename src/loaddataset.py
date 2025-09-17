@@ -15,9 +15,9 @@ def load_datasets(parameters):
     valid_loader = DataLoader(dataset=valid_set, drop_last=True, num_workers=1, pin_memory=True, shuffle=True, batch_size=parameters.batch)
     return train_loader, valid_loader, len(train_set)
 
-def load_dataset_for_inference(data_file, batch_size, parameters):
+def load_dataset_for_inference(data_file, batch_size, parameters, filtered):
     filter = parameters.dataset.filter
-    set = BoneAgeDataLoader(data_file=data_file, parameters=parameters, transform=no_transformation, filtered=filter.test, filter=filter)
+    set = BoneAgeDataLoader(data_file=data_file, parameters=parameters, transform=no_transformation, filtered=filtered, filter=filter)
     loader = DataLoader(dataset=set, drop_last=False, num_workers=1, pin_memory=True, shuffle=False, batch_size=batch_size )  
     return loader
 
