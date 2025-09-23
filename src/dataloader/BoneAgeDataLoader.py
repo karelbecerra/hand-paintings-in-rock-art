@@ -5,6 +5,26 @@ from torch.utils.data import Dataset
 
 from src.dataloader.reader import read_dataset, one_hot_shot, gray_image_to_3channel_numpy_array
 
+def filter_bysegment_age(metadata, segment):
+    # Extract age and sex
+    ages = metadata[:, 1].astype(int)  # assuming column 1 = age in months
+
+    segment_data = []
+    segment_sex = []
+    segment_age = []
+
+    age_mask = (ages >= segment.min) & (ages <= segment.max)
+    indices = np.where(age_mask)[0]
+    segment_data.append(metadata[indices, 0])  # data column
+    segment_age.append(metadata[indices, 1])  # age column
+    segment_sex.append(metadata[indices, 2])  # sex column
+
+    # Concatenate the balanced segment arrays
+    data = np.concatenate(segment_data, axis=0)
+    age = np.concatenate(segment_age, axis=0)
+    sex = np.concatenate(segment_sex, axis=0)
+    return data, age, sex
+
 def filter_bysegment(data, metadata, filter):
     # Extract age and sex
     ages = metadata[:, 1].astype(int)  # assuming column 1 = age in months
