@@ -40,7 +40,6 @@ def get_base_model(parameters):
     return model
 
 def get_head(model, parameters):
-    print('parameters.model.name', parameters.model.name, parameters.model.name.startswith('mobilevit'))
     match parameters.model.name:
         case parameters.model.name if parameters.model.name.startswith('mobilevit'):
           head = CustomHeadMobilevit( model.num_features(), parameters )
