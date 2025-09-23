@@ -23,7 +23,7 @@ dataset:
     test      : false # true means filter is active (apply segments)
     segments:
       noinfants:
-        min: 144
+        min: 145
         max: 228
 
 #warmup:
