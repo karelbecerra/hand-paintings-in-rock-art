@@ -12,7 +12,25 @@ def display_image(img_array, count):
 
 def display_sample(img_array, n_img):
   n_img = min(n_img, img_array.shape[0])
-  fig, ax = plt.subplots(1, n_img, figsize=(n_img*2, 2))
+  n_cols = 5
+  n_rows = (n_img + n_cols - 1) // n_cols  # Calculate rows needed
+  fig, ax = plt.subplots(n_rows, n_cols, figsize=(n_cols*2, n_rows*2))
+
+  # Flatten ax array for easier indexing
+  if n_rows == 1:
+      ax = ax.reshape(1, -1)
+
   for i in range(n_img):
-      ax[i].imshow(img_array[i], cmap='gray')
+      row = i // n_cols
+      col = i % n_cols
+      ax[row, col].imshow(img_array[i], cmap='gray')
+      ax[row, col].axis('off')
+
+  # Hide unused subplots
+  for i in range(n_img, n_rows * n_cols):
+      row = i // n_cols
+      col = i % n_cols
+      ax[row, col].axis('off')
+
+  plt.tight_layout()
   plt.show()

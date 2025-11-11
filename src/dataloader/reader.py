@@ -10,7 +10,7 @@ def read_dataset(data_file):
 
 
 def read_file_data(data_file):
-    data = np.load(data_file)
+    data = np.load(data_file, allow_pickle=True)
     imag_data = data['data']
     meta_data = data['md']
     return imag_data, meta_data

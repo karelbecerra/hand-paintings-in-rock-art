@@ -1,6 +1,6 @@
 model:
   source: 'torchvision'
-  name: "efficientnet_b0"
+  name: "efficientnet_b3"
   pretrained: True
 
 batch: 24
