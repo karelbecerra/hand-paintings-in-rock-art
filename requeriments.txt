@@ -9,3 +9,5 @@ pip install pyyaml
 pip install munch
 pip install matplotlib
 pip install torchmetrics
+pip install opencv-python
+pip install scikit-image
