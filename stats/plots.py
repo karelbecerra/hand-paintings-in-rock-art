@@ -10,7 +10,7 @@ def display_image(img_array, count):
     axes[i].imshow(image_to_plot)
   plt.show()
 
-def display_sample(img_array, n_img):
+def display_sample(img_array, n_img, start_at=0):
   n_img = min(n_img, img_array.shape[0])
   n_cols = 5
   n_rows = (n_img + n_cols - 1) // n_cols  # Calculate rows needed
@@ -23,7 +23,7 @@ def display_sample(img_array, n_img):
   for i in range(n_img):
       row = i // n_cols
       col = i % n_cols
-      ax[row, col].imshow(img_array[i], cmap='gray')
+      ax[row, col].imshow(img_array[start_at+i], cmap='gray')
       ax[row, col].axis('off')
 
   # Hide unused subplots
