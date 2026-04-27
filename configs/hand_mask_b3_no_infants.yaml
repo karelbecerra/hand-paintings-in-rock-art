@@ -18,20 +18,14 @@ dataset:
   filter:
     seed: 1
     samples: 20000 # max number of samples to use (set to 20000 to use all samples)
-    train     : true  # true means filter is active (apply segments)
-    validation: true  # true means filter is active (apply segments)
-    test      : false # true means filter is active (apply segments)
+    # true means filter is active (apply segments)
+    train     : true
+    validation: true
+    test      : false
     segments:
       noinfants:
-        min: 73
+        min: 72   # Exclude infants. Only 6 years upwards (72 months and above)
         max: 228
-
-#warmup:
-#  warmup: 10
-#  hold: 5
-#  start_lr: 0.001   # 1e-3
-#  target_lr: 0.001  # 1e-3
-#  alpha: 0.001      # 1e-3
 
 augmentation:
   rotation_range: 10
@@ -39,18 +33,10 @@ augmentation:
   height_shift_range: 0.1
 
 classifier:
-  dropout: 0.2
-  activation: 'none'
-  out_features: 2          # two clasess Female or Male
+  out_features: 2
 
 optimizer: 
   type: 'adam'
-  #weight_decay: 0.01
-  #weight_decay: 0.005
-  #weight_decay: 0.001
 
 loss: 
   type: 'CrossEntropyLoss'
-  weight: 1
-  #gamma: 2.0
-  #reduction: 'mean'

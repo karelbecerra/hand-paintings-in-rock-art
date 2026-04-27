@@ -9,17 +9,17 @@ echo "Run hand_mask_b3_no_infants"
 ./multi_train.sh hand_mask_b3_no_infants 1 10 > hand_mask_b3_no_infants.out 2>&1
 
 # Run hand_mask_b3_teens
-echo "Run hand_mask_b3_teens"
-./multi_train.sh hand_mask_b3_teens 1 10 > hand_mask_b3_teens.out 2>&1
+#echo "Run hand_mask_b3_teens"
+#./multi_train.sh hand_mask_b3_teens 1 10 > hand_mask_b3_teens.out 2>&1
 
 # Run mobilevit_s_all
-echo "Run mobilevit_s_all"
-./multi_train.sh mobilevit_s_all 1 10 > mobilevit_s_all.out 2>&1
+#echo "Run mobilevit_s_all"
+#./multi_train.sh mobilevit_s_all 1 10 > mobilevit_s_all.out 2>&1
 
 # Run mobilevit_s_no_infants
-echo "Run mobilevit_s_no_infants"
-./multi_train.sh mobilevit_s_no_infants 1 10 > mobilevit_s_no_infants.out 2>&1
+#echo "Run mobilevit_s_no_infants"
+#./multi_train.sh mobilevit_s_no_infants 1 10 > mobilevit_s_no_infants.out 2>&1
 
 # Run mobilevit_s_all
-echo "Run mobilevit_s_teens"
-./multi_train.sh mobilevit_s_teens 1 10 > mobilevit_s_teens.out 2>&1
+#echo "Run mobilevit_s_teens"
+#./multi_train.sh mobilevit_s_teens 1 10 > mobilevit_s_teens.out 2>&1

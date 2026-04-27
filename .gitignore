@@ -3,6 +3,8 @@ datasets
 *.out
 model_performance_plots.png
 model_performance_summary.csv
+.vscode
+output/paper
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
