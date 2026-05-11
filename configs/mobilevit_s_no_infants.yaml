@@ -1,6 +1,6 @@
 model:
   source: 'timm'
-  name: "mobilevitv2_150"
+  name: "mobilevit_s.cvnets_in1k"
   pretrained: True
 
 batch: 24
