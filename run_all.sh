@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # Run hand_mask_b3_all
-#echo "Run hand_mask_b3_all"
-#./multi_train.sh hand_mask_b3_all 1 10 > hand_mask_b3_all.out 2>&1
+echo "Run hand_mask_b3_all"
+./multi_train.sh hand_mask_b3_all 1 10 > hand_mask_b3_all.out 2>&1
 
 # Run hand_mask_b3_no_infants
 #echo "Run hand_mask_b3_no_infants"
