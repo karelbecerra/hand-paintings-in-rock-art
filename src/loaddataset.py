@@ -11,7 +11,7 @@ def load_datasets(parameters):
     train_set = BoneAgeDataLoader(data_file=parameters.dataset.train_file, parameters=parameters, transform=transform_train, filtered=filter.train, filter=filter)
     valid_set = BoneAgeDataLoader(data_file=parameters.dataset.validation_file, parameters=parameters, transform=no_transformation, filtered=filter.validation, filter=filter)
 
-    train_loader = DataLoader(dataset=train_set, drop_last=True, num_workers=1, pin_memory=True, shuffle=True, batch_size=parameters.batch )  
+    train_loader = DataLoader(dataset=train_set, drop_last=True, num_workers=1, pin_memory=True, shuffle=True, batch_size=parameters.batch)  
     valid_loader = DataLoader(dataset=valid_set, drop_last=True, num_workers=1, pin_memory=True, shuffle=True, batch_size=parameters.batch)
     return train_loader, valid_loader, len(train_set)
 
@@ -37,21 +37,21 @@ def no_transformation(data, parameters):
     ])
     return transformer(data)
 
-def create_epoch_transform(epoch):
-    """Make augmentations more aggressive over time"""
-    strength = min(0.1 + epoch / 15, 2)
-    margin = 0.05*strength   # best result: 0.05
-    train_transform = v2.Compose([
-        v2.ToPILImage(),  # Convert numpy array to PIL
-        v2.RandomAffine(
-            degrees=10*strength,
-            translate=(margin, margin),  # (horizontal, vertical)
-            scale=(1-margin, 1+margin),
-            fill=0,
-            interpolation=v2.InterpolationMode.NEAREST  #BILINEAR
-        ),
-        v2.ToTensor(),
-        v2.ConvertImageDtype(torch.float32),
-    ])
-    return train_transform
+#def create_epoch_transform(epoch):
+#    """Make augmentations more aggressive over time"""
+#    strength = min(0.1 + epoch / 15, 2)
+#    margin = 0.05*strength   # best result: 0.05
+#    train_transform = v2.Compose([
+#        v2.ToPILImage(),  # Convert numpy array to PIL
+#        v2.RandomAffine(
+#            degrees=10*strength,
+#            translate=(margin, margin),  # (horizontal, vertical)
+#            scale=(1-margin, 1+margin),
+#            fill=0,
+#            interpolation=v2.InterpolationMode.NEAREST  #BILINEAR
+#        ),
+#        v2.ToTensor(),
+#        v2.ConvertImageDtype(torch.float32),
+#    ])
+#    return train_transform
 
