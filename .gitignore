@@ -5,6 +5,7 @@ model_performance_plots.png
 model_performance_summary.csv
 .vscode
 output/paper
+CLAUDE.md
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
