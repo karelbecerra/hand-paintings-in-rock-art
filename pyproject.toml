@@ -20,6 +20,7 @@ dependencies = [
     "seaborn==0.13.2",
     "torchsummary==1.5.1",
     "metaflow>=2.12",
+    "umap-learn>=0.5.12",
 ]
 
 [project.optional-dependencies]
