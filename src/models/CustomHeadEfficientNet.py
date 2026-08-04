@@ -1,6 +1,5 @@
 import torch.nn as nn
 
-# TODO why this init?
 import torch.nn.init as init
 
 # Define the custom head

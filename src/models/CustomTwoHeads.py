@@ -1,7 +1,6 @@
 import torch.nn as nn
 from src.models.utils import get_activation, f
 
-# TODO why this init?
 import torch.nn.init as init
 
 # Define the custom head

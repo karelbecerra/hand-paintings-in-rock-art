@@ -2,6 +2,8 @@
 
 Deep learning pipeline that classifies hand silhouettes from prehistoric rock art paintings to predict the biological sex of the individuals who created them. Uses EfficientNet-B3 and MobileViT-S trained on X-ray hand images as a proxy dataset.
 
+Dataset: **[Decoding the Past — Prehistoric Hand Stencils](https://www.kaggle.com/datasets/karelbecerra/decoding-the-past-in-prehistoric-hand-stencils)** (Kaggle)
+
 ---
 
 ## 1. Environment Setup
@@ -27,15 +29,15 @@ pip install timm torchsummary "numpy<2.0" scikit-learn pyyaml munch \
 ## 2. Download the Dataset from Kaggle
 
 The training data comes from the Kaggle dataset:  
-**[SAM X-Ray Medical Images — Hand Sex Classification](https://www.kaggle.com/datasets/karelbecerra/sam-x-ray-medical-images-hand-sex-classification)**
+**[Decoding the Past — Prehistoric Hand Stencils](https://www.kaggle.com/datasets/karelbecerra/decoding-the-past-in-prehistoric-hand-stencils)**
 
 ```bash
 # Install Kaggle CLI if needed
 pip install kaggle
 
 # Download and extract (requires ~/.kaggle/kaggle.json with your API key)
-kaggle datasets download -d karelbecerra/sam-x-ray-medical-images-hand-sex-classification
-unzip sam-x-ray-medical-images-hand-sex-classification.zip -d datasets/
+kaggle datasets download -d karelbecerra/decoding-the-past-in-prehistoric-hand-stencils
+unzip decoding-the-past-in-prehistoric-hand-stencils.zip -d datasets/
 ```
 
 After extraction the `datasets/` folder should contain:
@@ -111,11 +113,21 @@ Commented-out lines in the script show additional configs (`no_infants`, `teens`
 
 ---
 
-## 5. Analysis Notebooks
+## 5. Notebooks
 
-Run the three notebooks **in order** after training is complete.
+All notebooks live under [`notebooks/`](notebooks/), grouped by purpose:
 
-### Notebook 1 — Model Inference (`1-data_outputs_model_inference.ipynb`)
+```
+notebooks/
+├── compute/        # Post-training computation: inference, ensembling, cave analysis
+├── visualization/  # Embeddings, UMAP/kNN projections, Class Activation Maps (CAMs)
+├── kaggle-ready/    # Self-contained notebooks that run end-to-end on Kaggle
+└── misc/            # Exploratory / superseded notebooks kept for reference
+```
+
+### `compute/` — run in order after training is complete
+
+**Notebook 1 — Model Inference** ([`1-data_outputs_model_inference.ipynb`](notebooks/compute/1-data_outputs_model_inference.ipynb))
 
 Loads all 10 trained model checkpoints and runs inference on the train, validation, and test splits. Saves raw logits as `.npy` files used by the next notebook.
 
@@ -127,7 +139,7 @@ output/data/hand_mask_b3_all_test.npy        # shape (10, N_test, 2)
 
 Set the `choice` variable at the top of the notebook to switch between configs (`b3_all`, `vit_all`, `cave_b3`, `cave_vit`). Run it once per config.
 
-### Notebook 2 — Ensemble & Segment Analysis (`2-data_outputs_ensamble_segments_fixed.ipynb`)
+**Notebook 2 — Ensemble & Segment Analysis** ([`2-data_outputs_ensamble_segments_fixed.ipynb`](notebooks/compute/2-data_outputs_ensamble_segments_fixed.ipynb))
 
 Loads the `.npy` predictions and computes accuracy statistics broken down by age group:
 
@@ -146,7 +158,7 @@ The notebook also outputs:
 
 Key finding: classification accuracy improves with age. Young children (0–6 yrs) are harder to classify, likely because sex-linked hand morphology differences are less pronounced before puberty.
 
-### Notebook 3 — Cave Painting Analysis (`3-data_cave_outputs_analysis.ipynb`)
+**Notebook 3 — Cave Painting Analysis** ([`3-data_cave_outputs_analysis.ipynb`](notebooks/compute/3-data_cave_outputs_analysis.ipynb))
 
 Applies the trained ensembles to actual cave hand paintings. Outputs a CSV with Female/Male predictions and a confidence margin for each image:
 
@@ -156,8 +168,47 @@ combined_model_results_softmax.csv
 
 Each row contains the image name, the margin (positive = Female prediction, negative = Male), and the predicted label from both Sum and Max aggregation for each model config (`cave_b3`, `cave_mobilevit_s`).
 
+### `visualization/`
+
+| Notebook | Purpose |
+|----------|---------|
+| [`1-compute_embeddings.ipynb`](notebooks/visualization/1-compute_embeddings.ipynb) | Runs the trained EfficientNet ensemble over the cave hand images and their augmented views to extract feature embeddings. |
+| [`2-fast_smooth_class_prediction_umap_knn_only.ipynb`](notebooks/visualization/2-fast_smooth_class_prediction_umap_knn_only.ipynb) | Projects the cached embeddings with UMAP and classifies with a k-NN classifier, without recomputing embeddings — for fast iteration on the visualization itself. |
+| [`3-cams_only.ipynb`](notebooks/visualization/3-cams_only.ipynb) | Generates Class Activation Maps (CAMs) over the cave hand images to visualize which regions drive each model's prediction. |
+
+### `kaggle-ready/`
+
+Self-contained notebooks that clone this repository and pull the dataset directly from Kaggle, meant to be run as [Kaggle Code notebooks](https://www.kaggle.com/code/karelbecerra) rather than locally:
+
+| Notebook | Kaggle |
+|----------|--------|
+| [`1-data_visualization.ipynb`](notebooks/kaggle-ready/1-data_visualization.ipynb) | [Open in Kaggle](https://www.kaggle.com/code/karelbecerra/decoding-the-past-data-visualization) |
+| [`2-training_model.ipynb`](notebooks/kaggle-ready/2-training_model.ipynb) | [Open in Kaggle](https://www.kaggle.com/code/karelbecerra/decoding-the-past-training-models) |
+| [`3-plot_training_loss_accuracy_history.ipynb`](notebooks/kaggle-ready/3-plot_training_loss_accuracy_history.ipynb) | [Open in Kaggle](https://www.kaggle.com/code/karelbecerra/decoding-the-past-plot-training) |
+| [`4-inference_enhanced_hand_data.ipynb`](notebooks/kaggle-ready/4-inference_enhanced_hand_data.ipynb) | [Open in Kaggle](https://www.kaggle.com/code/karelbecerra/decoding-the-past-inference) |
+
+### `misc/`
+
+Earlier and exploratory notebooks (ensembling on the 11k Hands dataset, CAM prototyping, superseded ensemble/trace-plot versions, etc.). Kept for reference only — no need to look here unless investigating history.
+
 ---
 
 ## Data Preprocessing (optional)
 
 If you need to rebuild the NPZ datasets from raw images, the `cave/` directory contains the preprocessing pipeline as Jupyter notebooks (`v1_` through `v5_`): silhouette extraction → geometric transformations → augmentation → NPZ export.
+
+---
+
+## Citation
+
+Citation is **TBD** — the paper is currently under preparation and the venue/journal has not been finalized.
+
+```bibtex
+@article{kbecerra2026,
+  title={Decoding the Past: An Uncertainty-Aware Deep Learning Framework for Sex Attribution in Prehistoric Hand Stencil},
+  author={Karel Becerra, Boris Mederos, Dean Snow, and Ramon A. Mollineda},
+  journal={TBD},
+  booktitle={TBD},
+  year={2026 TBD}
+}
+```
